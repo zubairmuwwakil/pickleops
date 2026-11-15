@@ -8,7 +8,7 @@ Club pickleball operations in one product: sessions, ladders, Glicko-2 ratings, 
 
 ### Why there's no code in this repository
 
-PickleOps is in production with real users, DUPR single sign-on, and payments. The application repository is private and stays that way — its git history contains credentials. Rather than publish a sanitized fork that drifts out of date, this repository documents the architecture, the hard problems, and the decisions behind them. The product itself is on the App Store if you want to see it running.
+PickleOps is live with real users, DUPR single sign-on, and payments, so the application repository is private and stays that way. Rather than publish a sanitized fork that drifts out of date, this repository documents the architecture, the hard problems, and the decisions behind them. The product itself is on the App Store if you want to see it running.
 
 ---
 
