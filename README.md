@@ -2,7 +2,7 @@
 
 Club pickleball operations in one product: sessions, ladders, Glicko-2 ratings, and payments — a Next.js web app for organizers plus a React Native iOS client shipped to the App Store and maintained through **21 releases in five months**.
 
-**[Download on the App Store](https://apps.apple.com/us/app/the-pickleball-social/id6759585852)** · **[Live site](https://pickleball.zubairmuwwakil.com)** · **[Full case study](https://zubairmuwwakil.com/projects/pickleops/)**
+**[Download on the App Store](https://apps.apple.com/us/app/the-pickleball-social/id6759585852)** · **[Live site](https://pbsocial.ca)** · **[Full case study](https://zubairmuwwakil.com/projects/pickleops/)**
 
 ---
 
