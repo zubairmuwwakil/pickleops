@@ -1,6 +1,6 @@
 # PickleOps — The Pickleball Social
 
-Club pickleball operations in one product: sessions, ladders, Glicko-2 ratings, and payments — a Next.js web app for organizers plus a React Native iOS client shipped to the App Store and maintained through **21 releases in five months**.
+Club pickleball operations in one product: sessions, ladders, player ratings, and payments — a Next.js web app for organizers plus a React Native iOS client shipped to the App Store and maintained through **32 App Store updates since May 2026**.
 
 **[Download on the App Store](https://apps.apple.com/us/app/the-pickleball-social/id6759585852)** · **[Live site](https://pbsocial.ca)** · **[Full case study](https://zubairmuwwakil.com/projects/pickleops/)**
 
@@ -67,9 +67,9 @@ Finalizing a match is the one irreversible action in the system: it applies rati
 
 Finalization is therefore treated as a critical section. Verify scores exist, verify the match isn't already finalized, then update ratings, write rating snapshots, and set `finalizedAt` — **all in a single transaction**. Putting the already-finalized check and the rating write inside one transaction boundary is what closes all three failure modes: duplicate finalize clicks, retried requests, and race conditions during a live session.
 
-### Glicko-2 ratings with standings history
+### Player ratings with standings history
 
-Glicko-2 was chosen over plain Elo for a reason specific to drop-in club play: it adds a **rating deviation** (how confident the system is in a rating) and a **volatility** term (how erratic a player's results are). Someone can miss six weeks and come back. Plain Elo treats their stale rating as gospel; Glicko-2 widens the uncertainty and lets the rating correct faster.
+An earlier version of the rating engine used Glicko-2, chosen over plain Elo for a reason specific to drop-in club play: it adds a **rating deviation** (how confident the system is in a rating) and a **volatility** term (how erratic a player's results are). Someone can miss six weeks and come back. Plain Elo treats their stale rating as gospel; Glicko-2 widens the uncertainty and lets the rating correct faster.
 
 The schema was designed for auditability rather than just current state. Instead of storing only a player's rating, the system writes **rating snapshots** — `RatingSnapshot(before, after, delta, matchId?, sessionId)`. That turns "why did my rating change?" into an answerable question, and leaves room for player history, trend charts, and analytics without a migration.
 
@@ -91,7 +91,7 @@ Proximity is location-adjacent data, so discovery sits behind **explicit consent
 
 **Normalized many-to-many modelling for doubles.** Matches and teams use a join table — `MatchTeamMember(matchId, playerId, team)` — rather than `team1Player1Id / team1Player2Id / …` columns. It avoids awkward wide rows and simplifies match generation and querying across any match format.
 
-**Pure business logic separated from I/O.** The Glicko-2 rating engine, the grouping strategy, and the match-generation formats each live in their own module as pure functions. Easier to test, easier to reason about, easier to change independently of the database.
+**Pure business logic separated from I/O.** The rating engine, the grouping strategy, and the match-generation formats each live in their own module as pure functions. Easier to test, easier to reason about, easier to change independently of the database.
 
 ## Production deployment and migrations
 
