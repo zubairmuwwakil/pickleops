@@ -99,25 +99,12 @@ Deploying surfaced the class of problem you only hit in production: Prisma schem
 
 The sequence that worked: make migration-safe changes first (nullable where needed), apply migrations via `prisma migrate deploy` in the build pipeline, then backfill and tighten constraints once it was safe to do so.
 
-## Screenshots
-
-App Store screenshots go here.
-
-> **Where to add them:** drop the image files in `docs/screenshots/` in this repository, then uncomment the block below and adjust the filenames. Keep them at App Store dimensions (6.7" iPhone) so they render sharp on GitHub.
-
-<!--
-| Session dashboard | Match scoring | Ratings history |
-|---|---|---|
-| ![Session dashboard](docs/screenshots/session-dashboard.png) | ![Match scoring](docs/screenshots/match-scoring.png) | ![Ratings history](docs/screenshots/ratings-history.png) |
--->
-
 ## What's next
 
 - Better group balancing — skill clustering first, then equalize group sizes
 - Support for group sizes 4/5/6 with correct round-robin templates and consistent ordering by rating
 - A session summary dashboard: matches played, rating movers, attendance stats
 - Player profile history: rating trend, match history, win/loss over time
-- Automated tests for the rating and match-generation logic
 
 ---
 
